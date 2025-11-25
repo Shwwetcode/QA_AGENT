@@ -1,0 +1,13 @@
+UI/UX Guidelines for Checkout Page
+
+1. Color Scheme
+- The 'Pay Now' button must be rendered in Green (#008000 or similar) to indicate a primary action.
+- The 'Add to Cart' buttons should be Blue.
+
+2. Form Validation
+- All error messages (e.g., "Name is required") must be displayed in Red text.
+- Validations must appear inline below the respective input field.
+
+3. Feedback Messages
+- Upon successful transaction, the message "Payment Successful!" must be displayed in Green.
+- Discount code status messages must change color: Green for valid, Red for invalid.

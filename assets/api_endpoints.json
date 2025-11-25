@@ -1,0 +1,62 @@
+{
+  "project_name": "TechGear Checkout API",
+  "version": "1.0.0",
+  "base_url": "https://api.techgear.com/v1",
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/cart/add",
+      "description": "Adds a product to the user's shopping cart.",
+      "parameters": {
+        "product_id": "integer (required)",
+        "quantity": "integer (default: 1)"
+      },
+      "responses": {
+        "200": "Item added successfully. Returns updated cart total.",
+        "400": "Invalid product ID or quantity.",
+        "404": "Product out of stock."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/apply-discount",
+      "description": "Validates and applies a discount code to the current session.",
+      "parameters": {
+        "code": "string (required)"
+      },
+      "business_logic": {
+        "SAVE15": "Deducts 15% from subtotal.",
+        "TECH5": "Deducts 5% from subtotal."
+      },
+      "responses": {
+        "200": {
+          "status": "success",
+          "discount_amount": "float",
+          "new_total": "float"
+        },
+        "400": {
+          "status": "error",
+          "message": "Invalid Code"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/submit-order",
+      "description": "Finalizes the purchase and processes payment.",
+      "parameters": {
+        "user_details": {
+          "name": "string (required)",
+          "email": "string (required, valid format)",
+          "address": "string (required)"
+        },
+        "payment_method": "string (enum: 'card', 'paypal')"
+      },
+      "responses": {
+        "201": "Order created successfully. Returns Order ID.",
+        "400": "Validation error (missing fields or invalid email).",
+        "402": "Payment Failed."
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual Environment
+venv/
+env/
+
+# Secrets
+.env
+
+# Chroma DB (Auto-generated)
+chroma_db/
+
+# VS Code
+.vscode/
+
+# Streamlit cache
+.streamlit/
